@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universitas Hasanuddin | Proyek Mahasiswa</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#4A0A0E; --jingga:#FFB3AE; --emas:#FDE3E1; --surya:#fff1b8; --jendela:#7c97d1; --langit:linear-gradient(#7A1116,#FFB3AE 55%,#d9f1ff); }
+  [data-bs-theme=dark] { --surya:#e8eeff; --jendela:#ffd45c; --langit:linear-gradient(#220406,#4A0A0E 70%,#94171D); }
+  body { font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+  h1,h2,.angka { font-weight:800; letter-spacing:-.02em; }
+  section { scroll-margin-top:70px; }
+  .navbar, .pmb { background:var(--navy); color:#fff; }
+  .hero { background:var(--langit); min-height:90vh; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; color:#fff; }
+  .hero h1 { font-size:clamp(2.6rem,7vw,5.2rem); line-height:1.05; text-shadow:0 4px 30px #4A0A0Eaa; }
+  .surya { position:absolute; right:14%; bottom:22%; width:clamp(90px,15vw,180px); aspect-ratio:1; border-radius:50%; background:var(--surya); box-shadow:0 0 90px 35px var(--surya); animation:terbit 2.5s ease-out both; }
+  @keyframes terbit { from { transform:translateY(300px); opacity:0; } }
+  .hero svg { position:relative; width:100%; height:clamp(170px,34vh,320px); display:block; }
+  .isi { position:relative; z-index:2; }
+  .btn-jingga { background:var(--jingga); color:#06263d; font-weight:800; }
+  .btn-jingga:hover { background:var(--emas); color:#06263d; }
+  .angka { font-size:clamp(2rem,5vw,3.2rem); color:#7A1116; }
+  .prodi { transition:transform .2s, border-color .2s; }
+  .prodi:hover { transform:translateY(-8px); border-color:var(--jingga); }
+  .berita { min-height:300px; }
+  @media (prefers-reduced-motion:reduce) { .surya { animation:none; } .prodi { transition:none; } }
+  body{background:#F5F8FC} [data-bs-theme=dark] body{background:#081b29}
+  .hero .isi{text-align:center}.hero .isi h1,.hero .isi p{margin-inline:auto}
+  .muncul{opacity:0;transform:translateY(24px);transition:.6s}.muncul.tampil{opacity:1;transform:none}
+  .isi{animation:masuk 1s ease-out}@keyframes masuk{from{opacity:0;transform:translateY(30px)}}
+  .hias{position:absolute;width:260px;height:260px;border:30px solid #fff2;border-radius:50%;left:-90px;top:20%}
+  .lunak{background:#FDE3E155} [data-bs-theme=dark] .angka{color:#FFB3AE}
+  #atas{position:fixed;left:16px;bottom:16px;display:none;z-index:9}
+  section[id]{scroll-margin-top:70px}
+  @media(prefers-reduced-motion:reduce){.isi{animation:none}.muncul{opacity:1;transform:none;transition:none}}
+</style>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+body,[data-bs-theme=dark] body{background:#4A0A0E}
+[data-bs-theme=light] body{background:#FDE3E1}
+[data-bs-theme=dark]{--bs-body-bg:#4A0A0E;--bs-tertiary-bg:#7A1116}
+[data-bs-theme=light]{--bs-body-bg:#FDE3E1;--bs-tertiary-bg:#F9D2CF}
+.lunak,section:nth-of-type(even){background:#7A1116}
+[data-bs-theme=light] .lunak,[data-bs-theme=light] section:nth-of-type(even){background:#F9D2CF}
+[data-bs-theme=dark] .card,[data-bs-theme=dark] .list-group-item,[data-bs-theme=dark] .accordion-item,[data-bs-theme=dark] .modal-content{background-color:#94171D;color:#fff}
+[data-bs-theme=light] .card,[data-bs-theme=light] .list-group-item{background-color:#FFF0EF}
+[data-bs-theme=dark] .text-primary,[data-bs-theme=dark] .text-body-secondary{color:#FDE3E1!important}
+</style>
+<style>
+[data-bs-theme=dark] body{background:linear-gradient(160deg,#4A0A0E,#7A1116 30%,#5C0D12 55%,#94171D 80%,#4A0A0E)}
+[data-bs-theme=light] body{background:linear-gradient(160deg,#FDE3E1,#F6C3C0 35%,#FDE3E1 60%,#FFB3AE)}
+main section,main section.lunak{background:transparent!important}
+main section:nth-of-type(even){background:linear-gradient(135deg,#FFB3AE33,#7A111600 45%,#FFB3AE26)!important}
+.card{border:1px solid #FFB3AE66;transition:.3s}
+[data-bs-theme=dark] .card{background:linear-gradient(145deg,#B01F24,#7A1116 55%,#5C0D12)}
+[data-bs-theme=light] .card{background:linear-gradient(145deg,#ffffff,#FBDCDA)}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #0005}
+.navbar,footer.pmb{background:linear-gradient(90deg,#4A0A0E,#7A1116 60%,#B01F24)!important}
+.btn-jingga,.btn-primary{background:linear-gradient(90deg,#FFB3AE,#FDE3E1)!important;color:#4A0A0E!important;border:0}
+main h2::after{content:"";display:block;width:80px;height:4px;margin-top:8px;border-radius:4px;background:linear-gradient(90deg,#FFB3AE,#FDE3E100)}
+</style>
+<style>
+.btn-jingga,.btn-primary{background:linear-gradient(90deg,#FFB3AE,#FFDAD7)!important;color:#4A0A0E!important}
+main h2::after{background:linear-gradient(90deg,#FFB3AE,#FFB3AE00)}
+.navbar{border-bottom:3px solid #FFB3AE}
+</style>
+<style>.hero{background:linear-gradient(#4A0A0E,#7A1116 55%,#A8322F 85%,#FFB3AE)!important}</style>
+<style>.text-primary{color:#FF8A85!important}.nav-tabs .nav-link,.tab-content a{color:inherit}.accordion{--bs-accordion-active-bg:#B01F24;--bs-accordion-active-color:#fff}:root{--bs-link-color-rgb:255,138,133}</style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#menu" data-bs-offset="100">
+
+<nav class="navbar navbar-expand-lg sticky-top" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Unhas</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Buka menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto me-3">
+<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Profil</a><ul class="dropdown-menu"><li><a class="dropdown-item" href="#profil">Sejarah, visi, misi</a></li><li><a class="dropdown-item" href="#sambutan">Pimpinan</a></li></ul></li>
+<li><a class="nav-link" href="#program">Akademik</a></li><li><a class="nav-link" href="#mahasiswa">Kemahasiswaan</a></li><li><a class="nav-link" href="#prestasi">Prestasi</a></li><li><a class="nav-link" href="#kabar">Berita</a></li><li><a class="nav-link" href="#kontak">Kontak</a></li></ul>
+      <button id="tombolTema" class="btn btn-outline-light btn-sm me-2"></button>
+      <button class="btn btn-jingga btn-sm" data-bs-toggle="modal" data-bs-target="#daftar">Daftar</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="surya"></div><div class="hias"></div>
+  <div class="container isi pt-5">
+    <h1 class="col-lg-9">Universitas Hasanuddin</h1>
+    <p class="fs-5 col-lg-6">Perguruan tinggi negeri di Makassar, berdiri sejak 1956.</p>
+    <a class="btn btn-jingga btn-lg me-2 mb-2" href="#program">Jelajahi Kampus</a><a class="btn btn-outline-light btn-lg mb-2" href="#profil">Tentang Kami</a>
+  </div>
+  <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g fill="#4A0A0E">
+      <path d="M180 170h260v120H180zM760 170h260v120H760zM440 110h320v180H440zM420 115 600 40l180 75zM597 5h5v40h-5z"/>
+      <path d="M0 270Q150 230 300 265T600 260T900 265T1200 245V300H0Z"/>
+    </g>
+    <path d="M601 6h36l-10 10 10 10h-36Z" fill="#FFB3AE"/>
+    <g id="jendela" style="fill:var(--jendela)"></g>
+  </svg>
+</header>
+
+<main>
+  <div class="container py-5">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3"><div class="angka">1956</div>Tahun berdiri</div><div class="col-6 col-md-3"><div class="angka" data-n="48331">0</div>Mahasiswa</div><div class="col-6 col-md-3"><div class="angka" data-n="18">0</div>Fakultas</div><div class="col-6 col-md-3"><div class="angka" data-n="250">0</div>Program studi</div>
+    </div>
+  </div>
+
+  <section id="profil" class="py-5 muncul"><div class="container"><h2 class="mb-4">Profil Unhas</h2><p>Unhas berdiri pada 10 September 1956 di Makassar. Namanya diambil dari Sultan Hasanuddin, raja Gowa. Kampus Tamalanrea seluas sekitar 220 hektare.</p><ul class="nav nav-tabs"><li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#vi">Semangat</button></li><li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#mi">Tridarma</button></li></ul><div class="tab-content pt-3"><div class="tab-pane fade show active" id="vi">Kampus Merah dengan julukan yang melekat pada warnanya. Visi resmi selengkapnya dapat dilihat di unhas.ac.id.</div><div class="tab-pane fade" id="mi"><ul class="list-group"><li class="list-group-item">Pendidikan</li><li class="list-group-item">Penelitian</li><li class="list-group-item">Pengabdian kepada masyarakat</li></ul></div></div></div></section>
+<section id="sambutan" class="py-5 muncul"><div class="container"><h2 class="mb-4">Pimpinan universitas</h2><div class="card p-4"><h3 class="h5">Prof. Dr. Ir. Jamaluddin Jompa, M.Sc.</h3><p class="mb-2"><span class="badge text-bg-danger">Rektor</span></p><p class="mb-0">Teks sambutan resmi belum dicantumkan.</p></div></div></section>
+<section id="program" class="container py-4">
+    <h2>Pilih program studimu</h2>
+    <div class="nav nav-pills my-3" id="filter">
+      <button class="nav-link active" data-f="semua">Semua</button>
+      <button class="nav-link" data-f="tek">Teknologi</button>
+      <button class="nav-link" data-f="eko">Ekonomi dan bisnis</button>
+      <button class="nav-link" data-f="sos">Sosial dan pendidikan</button>
+    </div>
+    <div class="row g-4" id="kartu"></div>
+  </section>
+
+  <section id="mahasiswa" class="py-5 muncul"><div class="container"><h2 class="mb-4">Kehidupan mahasiswa</h2><div class="row g-4"><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-trophy fs-2 text-primary"></i><h3 class="h5 mt-2">Olahraga</h3><p class="mb-0">Unit kegiatan mahasiswa untuk minat olahraga.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-music-note-beamed fs-2 text-primary"></i><h3 class="h5 mt-2">Seni</h3><p class="mb-0">Wadah berkarya lewat unit kegiatan seni.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-lightbulb fs-2 text-primary"></i><h3 class="h5 mt-2">Penalaran</h3><p class="mb-0">Riset dan inovasi lewat PKM dan PIMNAS.</p></div></div></div></div></section>
+<section id="fasilitas" class="py-5 muncul"><div class="container"><h2 class="mb-4">Fasilitas kampus</h2><div class="row g-4"><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-book fs-2 text-primary"></i><h3 class="h5 mt-2">Perpustakaan</h3><p class="mb-0">Perpustakaan universitas.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-building fs-2 text-primary"></i><h3 class="h5 mt-2">Kampus</h3><p class="mb-0">Tujuh lokasi kampus, pusatnya di Tamalanrea.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-heart-pulse fs-2 text-primary"></i><h3 class="h5 mt-2">Kegiatan</h3><p class="mb-0">Sekitar 40 unit kegiatan mahasiswa.</p></div></div></div></div></section>
+<section id="prestasi" class="py-5 muncul"><div class="container"><h2 class="mb-4">Prestasi mahasiswa</h2><div class="row g-4"><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-award fs-2 text-primary"></i><h3 class="h5 mt-2">PIMNAS ke-39</h3><p class="mb-0">Unhas meraih piala umum Adikarta Kertawidya.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-trophy fs-2 text-primary"></i><h3 class="h5 mt-2">28 medali</h3><p class="mb-0">Diraih di Semarang, 15 setara emas.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-journal-text fs-2 text-primary"></i><h3 class="h5 mt-2">Tiga tahun beruntun</h3><p class="mb-0">Juara umum 2024, 2025, dan 2026.</p></div></div></div></div></section>
+<section id="kabar" class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <h2>Berita kampus</h2>
+        <div id="geser" class="carousel slide rounded-4 overflow-hidden text-white" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active"><div class="berita p-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#4A0A0E,#3b63c4)"><h3>Unhas juara umum PIMNAS 2026</h3><p>November 2026, di Universitas Diponegoro. Sumber: unhas.ac.id</p></div></div>
+            <div class="carousel-item"><div class="berita p-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#7A1116,#B01F24)"><h3>34 tim membawa pulang 28 medali</h3><p>Melibatkan 166 mahasiswa. Sumber: unhas.ac.id</p></div></div>
+            <div class="carousel-item"><div class="berita p-5 d-flex flex-column justify-content-end" style="background:linear-gradient(135deg,#7A1116,#B01F24)"><h3>Unhas dalam angka</h3><p>48.331 mahasiswa per Oktober 2026. Sumber: unhas.ac.id</p></div></div>
+          </div>
+          <button class="carousel-control-prev" data-bs-target="#geser" data-bs-slide="prev" aria-label="Sebelumnya"><span class="carousel-control-prev-icon"></span></button>
+          <button class="carousel-control-next" data-bs-target="#geser" data-bs-slide="next" aria-label="Berikutnya"><span class="carousel-control-next-icon"></span></button>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <h2>Agenda</h2>
+        <div class="accordion" id="agenda">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#a1">2–7 November 2026: PIMNAS ke-39</button></h3><div id="a1" class="accordion-collapse collapse show" data-bs-parent="#agenda"><div class="accordion-body">Di Universitas Diponegoro, Semarang.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a2">10 September: Hari jadi Unhas</button></h3><div id="a2" class="accordion-collapse collapse" data-bs-parent="#agenda"><div class="accordion-body">Unhas berdiri pada tanggal ini tahun 1956.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#a3">Pendaftaran mahasiswa baru</button></h3><div id="a3" class="accordion-collapse collapse" data-bs-parent="#agenda"><div class="accordion-body">Cek jadwal resmi di unhas.ac.id.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+<section id="galeri" class="py-5 muncul lunak"><div class="container"><h2 class="mb-4">Galeri ilustrasi</h2><div class="row g-3"><div class="col-6 col-md-3"><button class="btn w-100 py-5 text-white" style="background:linear-gradient(135deg,#4A0A0E,#7A1116)" data-bs-toggle="tooltip" title="Ilustrasi Wisuda"><i class="bi bi-mortarboard display-5"></i><br>Wisuda</button></div><div class="col-6 col-md-3"><button class="btn w-100 py-5 text-white" style="background:linear-gradient(135deg,#4A0A0E,#7A1116)" data-bs-toggle="tooltip" title="Ilustrasi Organisasi"><i class="bi bi-people display-5"></i><br>Organisasi</button></div><div class="col-6 col-md-3"><button class="btn w-100 py-5 text-white" style="background:linear-gradient(135deg,#4A0A0E,#7A1116)" data-bs-toggle="tooltip" title="Ilustrasi Riset"><i class="bi bi-cpu display-5"></i><br>Riset</button></div><div class="col-6 col-md-3"><button class="btn w-100 py-5 text-white" style="background:linear-gradient(135deg,#4A0A0E,#7A1116)" data-bs-toggle="tooltip" title="Ilustrasi Pengabdian"><i class="bi bi-heart display-5"></i><br>Pengabdian</button></div></div></div></section>
+<section id="cerita" class="py-5 muncul "><div class="container"><h2 class="mb-4">Cerita mahasiswa</h2><p><span class="badge text-bg-secondary">Contoh ilustrasi, bukan testimoni asli</span></p><div class="row g-4"><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-chat-quote fs-2 text-primary"></i><h3 class="h5 mt-2">Mahasiswa teknologi</h3><p class="mb-0">Belajar lewat proyek membuat saya berani mencoba.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-chat-quote fs-2 text-primary"></i><h3 class="h5 mt-2">Mahasiswa ekonomi</h3><p class="mb-0">Organisasi melatih saya bekerja dalam tim.</p></div></div><div class="col-md-4"><div class="card h-100 p-4 prodi"><i class="bi bi-chat-quote fs-2 text-primary"></i><h3 class="h5 mt-2">Mahasiswa pendidikan</h3><p class="mb-0">Praktik mengajar membuat saya lebih percaya diri.</p></div></div></div></div></section>
+</main>
+
+<footer id="kontak" class="pmb py-5"><div class="container"><div class="row g-4"><div class="col-md-5"><h2 class="h4">Unhas</h2><p>Perguruan tinggi negeri di Makassar, sejak 1956.</p></div>
+<div class="col-md-3"><a class="d-block link-light" href="#profil">Profil</a><a class="d-block link-light" href="#program">Akademik</a><a class="d-block link-light" href="#kabar">Berita</a></div>
+<div class="col-md-4"><i class="bi bi-geo-alt"></i> Jl. Perintis Kemerdekaan Km. 10, Tamalanrea, Makassar 90245<br><i class="bi bi-globe"></i> <a class="link-light" href="https://unhas.ac.id">unhas.ac.id</a><br>
+<button class="btn btn-outline-light btn-sm mt-2" data-bs-toggle="offcanvas" data-bs-target="#sos">Media sosial</button></div></div><hr>© 2026 · Dibuat oleh <strong>Nabila Dita Andara</strong> · Proyek tugas, bukan situs resmi Unhas.</div></footer>
+<div class="offcanvas offcanvas-bottom" id="sos" tabindex="-1"><div class="offcanvas-header"><h3 class="h5">Media sosial</h3><button class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button></div><div class="offcanvas-body">Tautan akun resmi belum diverifikasi. Lihat di <a href="https://unhas.ac.id">unhas.ac.id</a>.</div></div>
+<a id="atas" class="btn btn-primary" href="#" aria-label="Ke atas"><i class="bi bi-arrow-up"></i></a>
+
+<div class="modal fade" id="info" tabindex="-1" aria-labelledby="namaProdi" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h3 class="modal-title fs-5" id="namaProdi"></h3><button class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body" id="prospek"></div>
+    <div class="modal-footer"><button class="btn btn-jingga" data-bs-toggle="modal" data-bs-target="#daftar">Daftar di prodi ini</button></div>
+  </div></div>
+</div>
+
+<div class="modal fade" id="daftar" tabindex="-1" aria-labelledby="judulDaftar" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="formDaftar" novalidate>
+    <div class="modal-header"><h3 class="modal-title fs-5" id="judulDaftar">Pendaftaran mahasiswa baru</h3><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body">
+      <label class="form-label" for="nama">Nama lengkap</label><input class="form-control mb-3" id="nama" required>
+      <label class="form-label" for="email">Email</label><input class="form-control mb-3" id="email" type="email" required>
+      <label class="form-label" for="pilih">Program studi</label><select class="form-select" id="pilih" required></select>
+    </div>
+    <div class="modal-footer"><button class="btn btn-jingga">Kirim pendaftaran</button></div>
+  </form></div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div class="toast" id="toast" role="status"><div class="toast-body">Formulir sudah lengkap. Ini simulasi, data tidak dikirim.</div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+
+// Data program studi: [kelompok, ikon, nama, deskripsi, prospek]
+const prodi = [
+  ['tek','','Sistem Informasi','Fakultas MIPA.','Pengembang perangkat lunak'],
+  ['tek','','Agroteknologi','Fakultas Pertanian.','Agronom'],
+  ['tek','','Kedokteran','Fakultas Kedokteran.','Dokter'],
+  ['eko','','Akuntansi','Fakultas Ekonomi dan Bisnis.','Akuntan'],
+  ['eko','','Manajemen','Fakultas Ekonomi dan Bisnis.','Manajer, wirausaha'],
+  ['sos','','Ilmu Hukum','Fakultas Hukum.','Advokat'],
+  ['sos','','Ilmu Komunikasi','Fakultas Ilmu Sosial dan Ilmu Politik.','Humas, jurnalis'],
+  ['sos','','Administrasi Publik','Fakultas Ilmu Sosial dan Ilmu Politik.','Analis kebijakan']
+];
+
+// Kartu program studi dan filter
+function tampil(f) {
+  $('kartu').innerHTML = prodi.map((p, i) => ({ p, i })).filter(({ p }) => f === 'semua' || p[0] === f).map(({ p, i }) => `
+    <div class="col-sm-6 col-lg-4"><button class="card prodi h-100 w-100 text-start p-4" data-i="${i}" data-bs-toggle="modal" data-bs-target="#info">
+      <i class="bi bi-mortarboard fs-1"></i><span class="h4 d-block mt-3">${p[2]}</span><span>${p[3]}</span>
+    </button></div>`).join('');
+}
+$('filter').onclick = e => {
+  const tombol = e.target.closest('[data-f]');
+  if (!tombol) return;
+  for (const b of $('filter').children) b.classList.toggle('active', b === tombol);
+  tampil(tombol.dataset.f);
+};
+$('kartu').onclick = e => {
+  const kartu = e.target.closest('[data-i]');
+  if (!kartu) return;
+  const p = prodi[kartu.dataset.i];
+  $('namaProdi').textContent = p[2];
+  $('prospek').textContent = 'Prospek karier: ' + p[4] + '.';
+  $('pilih').value = p[2];
+};
+$('pilih').innerHTML = '<option value="">Pilih program studi</option>' + prodi.map(p => `<option>${p[2]}</option>`).join('');
+
+// Jendela gedung
+let jendela = '';
+[[200,190,7,2,34], [780,190,7,2,34], [465,135,8,3,37]].forEach(([x, y, kolom, baris, jarak]) => {
+  for (let i = 0; i < kolom; i++)
+    for (let j = 0; j < baris; j++)
+      jendela += `<rect x="${x + i * jarak}" y="${y + j * 36}" width="16" height="22" rx="8"/>`;
+});
+$('jendela').innerHTML = jendela;
+
+// Angka berjalan saat terlihat di layar
+const amati = new IntersectionObserver(daftar => daftar.forEach(d => {
+  if (!d.isIntersecting) return;
+  amati.unobserve(d.target);
+  const el = d.target, mulai = performance.now();
+  const jalan = t => {
+    const k = Math.max(0, Math.min((t - mulai) / 1400, 1));
+    el.textContent = Math.round(el.dataset.n * k).toLocaleString('id-ID') + (el.dataset.s || '');
+    if (k < 1) requestAnimationFrame(jalan);
+  };
+  requestAnimationFrame(jalan);
+}));
+document.querySelectorAll('[data-n]').forEach(el => amati.observe(el));
+
+// Formulir pendaftaran
+$('formDaftar').onsubmit = e => {
+  e.preventDefault();
+  const form = e.target;
+  if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+  bootstrap.Modal.getInstance($('daftar')).hide();
+  form.reset();
+  form.classList.remove('was-validated');
+  bootstrap.Toast.getOrCreateInstance($('toast')).show();
+};
+
+// Mode pagi / malam
+function aturTema(mode) {
+  document.documentElement.dataset.bsTheme = mode;
+  $('tombolTema').textContent = mode === 'dark' ? 'Terang' : 'Gelap';
+}
+$('tombolTema').onclick = () => aturTema(document.documentElement.dataset.bsTheme === 'dark' ? 'light' : 'dark');
+aturTema('dark');
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(e=>new bootstrap.Tooltip(e));
+const muncul=new IntersectionObserver(d=>d.forEach(x=>x.isIntersecting&&x.target.classList.add('tampil')),{threshold:.05});
+document.querySelectorAll('.muncul').forEach(e=>muncul.observe(e));
+addEventListener('scroll',()=>$('atas').style.display=scrollY>500?'block':'none');
+document.querySelectorAll('#menu a[href^="#"]:not(.dropdown-toggle)').forEach(a=>a.addEventListener('click',()=>bootstrap.Collapse.getInstance($('menu'))?.hide()));
+tampil('semua');
+</script>
+</body>
+</html>
